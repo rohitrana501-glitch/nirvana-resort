@@ -25,7 +25,11 @@ const menu = [
   { id: 6, name: "Fresh Lime Soda", price: 90 }
 ];
 
-function auth(req, res, next) {
+const express = require("express");
+const QRCode = require("qrcode");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
   if (req.headers["x-admin-password"] !== ADMIN_PASSWORD) {
     return res.status(401).json({ message: "Wrong admin password" });
   }
