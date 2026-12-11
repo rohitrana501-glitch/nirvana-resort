@@ -1,6 +1,40 @@
 
 const express = require("express");
 const QRCode = require("qrcode");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+const ADMIN_PASSWORD =
+  process.env.ADMIN_PASSWORD || "ChangeThisPassword123";
+
+const WIFI_NAME = process.env.WIFI_NAME || "NirvanaGuest";
+const WIFI_PASSWORD =
+  process.env.WIFI_PASSWORD || "CHANGE_WIFI_PASSWORD";
+
+app.use(express.json());
+
+let orders = [];
+let nextId = 1;
+
+let menu = [
+  {id:1,name:"Paneer Butter Masala",price:280},
+  {id:2,name:"Dal Makhani",price:220},
+  {id:3,name:"Veg Biryani",price:250},
+  {id:4,name:"Butter Naan",price:50},
+  {id:5,name:"Masala Tea",price:40},
+  {id:6,name:"Fresh Lime Soda",price:90}
+];
+
+function auth(req,res,next) {
+  if (req.headers["x-admin-password"] !== ADMIN_PASSWORD) {
+    return res.status(401).json({message:"Wrong admin password"});
+  }
+  next();
+}
+
+const express = require("express");
+const QRCode = require("qrcode");
 const PORT = process.env.PORT || 3000;
 const app = express();
 const PORT = 3000;
