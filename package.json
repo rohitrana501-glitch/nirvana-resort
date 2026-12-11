@@ -1,13 +1,14 @@
+
 {
   "name": "nirvanaresort",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Nirvana Resort QR Ordering App",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["resort", "qr-ordering"],
+  "author": "Nirvana Resort",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
