@@ -6,8 +6,6 @@ const PORT = process.env.PORT || 3000;
 
 const ADMIN_PASSWORD =
   process.env.ADMIN_PASSWORD || "ChangeThisPassword123";
-
-const WIFI_NAME = process.env.WIFI_NAME || "NirvanaGuest";
 const WIFI_PASSWORD =
   process.env.WIFI_PASSWORD || "CHANGE_WIFI_PASSWORD";
 
