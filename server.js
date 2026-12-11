@@ -257,6 +257,14 @@ button{background:#8b3040;color:white;padding:12px;border:0;margin:5px}
 </div>
 <script>
 let key = "";
+let lastOrderId = 0;
+
+function playNotification() {
+  const audio = new Audio(
+    "https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
+  );
+  audio.play().catch(() => {});
+}
 
 function login() {
   key = document.getElementById("password").value;
