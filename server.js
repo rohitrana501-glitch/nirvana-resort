@@ -1,7 +1,7 @@
 
 const express = require("express");
 const QRCode = require("qrcode");
-
+const PORT = process.env.PORT || 3000;
 const app = express();
 const PORT = 3000;
 
